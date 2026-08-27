@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peliculas</title>
+</head>
+<body>
+    <h1>Peliculas</h1>
+
+    {% if peliculas %}
+        <ul>
+            {% for pelicula in peliculas %}
+                <li>
+                    <h2>{{ pelicula.titulo }}</h2>
+                    <p>Director: {{ pelicula.director }}</p>
+                    <p>Genero: {{ pelicula.genero }} | Ano: {{ pelicula.anio }} | Duracion: {{ pelicula.duracion }} minutos</p>
+                    {% if pelicula.sinopsis %}
+                        <p>{{ pelicula.sinopsis }}</p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay peliculas registradas.</p>
+    {% endif %}
+</body>
+</html>
